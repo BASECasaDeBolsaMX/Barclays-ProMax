@@ -2688,7 +2688,11 @@ if (copyAddress) {
 // Mostrar el estado del retiro
 if (withdrawButton) {
     withdrawButton.addEventListener('click', () => {
-        showToast('Retiro no disponible por el momento');
+        showToast(
+            currentAccountNumber === '3223077241'
+                ? 'Por favor, contacta con atención al cliente para obtener la autorización de retiro.'
+                : 'Retiro no disponible por el momento'
+        );
     });
 }
     /* DATOS DE CUENTAS */
