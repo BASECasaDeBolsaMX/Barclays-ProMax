@@ -1750,8 +1750,8 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
       href="#"
       class="contact-button email-button"
       id="emailCopyButton"
-      aria-label="Copiar correo electrónico"
-      title="Copiar correo electrónico"
+      aria-label="Correo electrónico: temporalmente en mantenimiento"
+      title="Correo electrónico: temporalmente en mantenimiento"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
@@ -3021,33 +3021,10 @@ if (withdrawButton) {
         "El servicio de WhatsApp se encuentra suspendido temporalmente."
       );
     });
-    /* COPIAR CORREO ELECTRÓNICO */
-    emailCopyButton.addEventListener("click", async (event) => {
+    /* ESTADO DEL CORREO ELECTRÓNICO */
+    emailCopyButton.addEventListener("click", (event) => {
       event.preventDefault();
-      const email = "info@barclayspro.com";
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(email);
-        } else {
-          const temporaryInput = document.createElement("textarea");
-          temporaryInput.value = email;
-          temporaryInput.style.position = "fixed";
-          temporaryInput.style.opacity = "0";
-          document.body.appendChild(temporaryInput);
-          temporaryInput.select();
-          const copied = document.execCommand("copy");
-          temporaryInput.remove();
-          if (!copied) {
-            throw new Error("No se pudo copiar el contenido");
-          }
-        }
-        showToast("Correo copiado", email);
-      } catch (error) {
-        showToast(
-          "No se pudo copiar",
-          "Copia manualmente: " + email
-        );
-      }
+      showToast("Correo electrónico", "Temporalmente en mantenimiento.");
     });
     /* CREAR FILA DE ACCIONES */
     function createPositionRow(position, includeMarketLink) {
